@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility improvements */
+@layer base {
+  /* Screen reader only class */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Focus visible improvements */
+  .focus-visible:focus-visible {
+    outline: 2px solid theme('colors.ring');
+    outline-offset: 2px;
+  }
+
+  /* Skip link styles */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .high-contrast {
+      border: 2px solid currentColor;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Focus management */
+  .focus-trap {
+    @apply focus-visible:outline-none;
+  }
+
+  /* Button accessibility */
+  button:not(:disabled) {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Link accessibility */
+  a:not([aria-disabled="true"]) {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Form accessibility */
+  input:not([type="hidden"]),
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Ensure interactive elements are keyboard accessible */
+  [role="button"]:not(:disabled) {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Improve text readability */
+  .text-readable {
+    line-height: 1.6;
+    letter-spacing: 0.025em;
+  }
+
+  /* Ensure sufficient color contrast */
+  .text-contrast {
+    color: theme('colors.foreground');
+  }
+
+  /* Loading states for screen readers */
+  [aria-busy="true"]::after {
+    content: " (Loading...)";
+    @apply sr-only;
+  }
+
+  /* Error states */
+  [aria-invalid="true"] {
+    @apply border-destructive ring-2 ring-destructive/20;
+  }
+
+  /* Success states */
+  [aria-invalid="false"] {
+    @apply border-green-500 ring-2 ring-green-500/20;
+  }
+}
+
+@layer components {
+  /* Accessible button variants */
+  .btn-accessible {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Accessible form field */
+  .form-field-accessible {
+    @apply flex flex-col space-y-2;
+  }
+
+  .form-field-accessible label {
+    @apply text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70;
+  }
+
+  .form-field-accessible input,
+  .form-field-accessible select,
+  .form-field-accessible textarea {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Accessible card */
+  .card-accessible {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Accessible modal */
+  .modal-accessible {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm;
+  }
+
+  .modal-accessible[aria-hidden="true"] {
+    @apply hidden;
+  }
+
+  /* Accessible table */
+  .table-accessible {
+    @apply w-full caption-bottom text-sm;
+  }
+
+  .table-accessible th {
+    @apply h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0;
+  }
+
+  .table-accessible td {
+    @apply p-4 align-middle [&:has([role=checkbox])]:pr-0;
+  }
+
+  /* Accessible navigation */
+  .nav-accessible {
+    @apply flex items-center space-x-6;
+  }
+
+  .nav-accessible a {
+    @apply text-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .nav-accessible a[aria-current="page"] {
+    @apply text-primary;
+  }
+}
+ 
+@layer base {
+  :root {
+    --background: 36 45% 97%; /* beige background */
+    --foreground: 20 14.3% 4.1%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+ 
+    --primary: 24 9.8% 10%; /* dark brown */
+    --primary-foreground: 60 9.1% 97.8%;
+ 
+    --secondary: 36 45% 94%; /* lighter beige */
+    --secondary-foreground: 24 9.8% 10%;
+ 
+    --muted: 36 45% 94%;
+    --muted-foreground: 25 5.3% 44.7%;
+ 
+    --accent: 36 45% 94%;
+    --accent-foreground: 24 9.8% 10%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 20 14.3% 4.1%;
+ 
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 20 10% 10%;
+    --foreground: 30 25% 98%;
+ 
+    --card: 20 10% 12%;
+    --card-foreground: 30 25% 98%;
+ 
+    --popover: 20 10% 12%;
+    --popover-foreground: 30 25% 98%;
+ 
+    --primary: 20 30% 65%;
+    --primary-foreground: 20 10% 10%;
+ 
+    --secondary: 20 10% 20%;
+    --secondary-foreground: 30 25% 98%;
+ 
+    --muted: 20 10% 20%;
+    --muted-foreground: 30 25% 60%;
+ 
+    --accent: 20 30% 65%;
+    --accent-foreground: 30 25% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 30 25% 98%;
+ 
+    --border: 20 10% 20%;
+    --input: 20 10% 20%;
+    --ring: 20 30% 65%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.hover-card {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+}
+
+.container {
+  @apply px-4 md:px-6 max-w-7xl mx-auto;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .grid {
+    @apply grid-cols-1 gap-4;
+  }
+  
+  .text-3xl {
+    @apply text-2xl;
+  }
+  
+  .py-10 {
+    @apply py-6;
+  }
+  
+  .space-y-8 > * {
+    @apply my-4;
+  }
+} 
