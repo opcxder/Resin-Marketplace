@@ -1,0 +1,152 @@
+[
+    {
+        "definition": "CREATE OR REPLACE FUNCTION public.update_artwork_counts()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nBEGIN\r\n    IF TG_OP = 'INSERT' THEN\r\n        UPDATE artworks\r\n        SET likes = likes + 1\r\n        WHERE id = NEW.artwork_id;\r\n    ELSIF TG_OP = 'DELETE' THEN\r\n        UPDATE artworks\r\n        SET likes = likes - 1\r\n        WHERE id = OLD.artwork_id;\r\n    END IF;\r\n    RETURN NEW;\r\nEND;\r\n$function$\n",
+        "function_name": "update_artwork_counts"
+    },
+    {
+        "definition": "CREATE OR REPLACE FUNCTION public.log_brand_activity()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nBEGIN\r\n    INSERT INTO brand_activity_logs (\r\n        brand_id,\r\n        user_id,\r\n        action,\r\n        details\r\n    ) VALUES (\r\n        NEW.id,\r\n        auth.uid(),\r\n        TG_OP,\r\n        CASE\r\n            WHEN TG_OP = 'INSERT' THEN row_to_json(NEW)\r\n            WHEN TG_OP = 'UPDATE' THEN jsonb_build_object(\r\n                'old', row_to_json(OLD),\r\n                'new', row_to_json(NEW)\r\n            )\r\n            WHEN TG_OP = 'DELETE' THEN row_to_json(OLD)\r\n        END\r\n    );\r\n    RETURN NEW;\r\nEND;\r\n$function$\n",
+        "function_name": "log_brand_activity"
+    },
+    {
+        "definition": "CREATE OR REPLACE FUNCTION public.update_updated_at_column()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\nBEGIN\r\n    NEW.updated_at = NOW();\r\n    RETURN NEW;\r\nEND;\r\n$function$\n",
+        "function_name": "update_updated_at_column"
+    },
+    {
+        "definition": "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n  v_role TEXT;\r\n  v_full_name TEXT;\r\nBEGIN\r\n  v_role := COALESCE(NEW.raw_user_meta_data->>'role', 'user');\r\n  v_full_name := COALESCE(NEW.raw_user_meta_data->>'full_name', '');\r\n\r\n  INSERT INTO public.profiles (id, full_name, email, role)\r\n  VALUES (NEW.id, v_full_name, NEW.email, v_role);\r\n\r\n  IF v_role = 'seller' THEN\r\n    INSERT INTO public.artists (id, display_name)\r\n    VALUES (NEW.id, COALESCE(v_full_name, NEW.email));\r\n  END IF;\r\n\r\n  RETURN NEW;\r\nEND;\r\n$function$\n",
+        "function_name": "handle_new_user"
+    }
+]
+
+
+[
+    {
+        "index": "artwork_categories_pkey",
+        "table": "artwork_categories",
+        "definition": "CREATE UNIQUE INDEX artwork_categories_pkey ON public.artwork_categories USING btree (id)"
+    },
+    {
+        "index": "artwork_categories_slug_key",
+        "table": "artwork_categories",
+        "definition": "CREATE UNIQUE INDEX artwork_categories_slug_key ON public.artwork_categories USING btree (slug)"
+    },
+    {
+        "index": "artwork_tags_pkey",
+        "table": "artwork_tags",
+        "definition": "CREATE UNIQUE INDEX artwork_tags_pkey ON public.artwork_tags USING btree (id)"
+    },
+    {
+        "index": "artwork_tags_slug_key",
+        "table": "artwork_tags",
+        "definition": "CREATE UNIQUE INDEX artwork_tags_slug_key ON public.artwork_tags USING btree (slug)"
+    },
+    {
+        "index": "artwork_category_mappings_pkey",
+        "table": "artwork_category_mappings",
+        "definition": "CREATE UNIQUE INDEX artwork_category_mappings_pkey ON public.artwork_category_mappings USING btree (artwork_id, category_id)"
+    },
+    {
+        "index": "artwork_tag_mappings_pkey",
+        "table": "artwork_tag_mappings",
+        "definition": "CREATE UNIQUE INDEX artwork_tag_mappings_pkey ON public.artwork_tag_mappings USING btree (artwork_id, tag_id)"
+    },
+    {
+        "index": "artwork_likes_pkey",
+        "table": "artwork_likes",
+        "definition": "CREATE UNIQUE INDEX artwork_likes_pkey ON public.artwork_likes USING btree (id)"
+    },
+    {
+        "index": "artwork_likes_artwork_id_user_id_key",
+        "table": "artwork_likes",
+        "definition": "CREATE UNIQUE INDEX artwork_likes_artwork_id_user_id_key ON public.artwork_likes USING btree (artwork_id, user_id)"
+    },
+    {
+        "index": "artwork_comments_pkey",
+        "table": "artwork_comments",
+        "definition": "CREATE UNIQUE INDEX artwork_comments_pkey ON public.artwork_comments USING btree (id)"
+    },
+    {
+        "index": "wishlists_pkey",
+        "table": "wishlists",
+        "definition": "CREATE UNIQUE INDEX wishlists_pkey ON public.wishlists USING btree (id)"
+    },
+    {
+        "index": "wishlists_user_id_artwork_id_key",
+        "table": "wishlists",
+        "definition": "CREATE UNIQUE INDEX wishlists_user_id_artwork_id_key ON public.wishlists USING btree (user_id, artwork_id)"
+    },
+    {
+        "index": "artists_pkey",
+        "table": "artists",
+        "definition": "CREATE UNIQUE INDEX artists_pkey ON public.artists USING btree (id)"
+    },
+    {
+        "index": "artworks_pkey",
+        "table": "artworks",
+        "definition": "CREATE UNIQUE INDEX artworks_pkey ON public.artworks USING btree (id)"
+    },
+    {
+        "index": "profiles_pkey",
+        "table": "profiles",
+        "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+    },
+    {
+        "index": "profiles_email_key",
+        "table": "profiles",
+        "definition": "CREATE UNIQUE INDEX profiles_email_key ON public.profiles USING btree (email)"
+    },
+    {
+        "index": "idx_profiles_is_banned",
+        "table": "profiles",
+        "definition": "CREATE INDEX idx_profiles_is_banned ON public.profiles USING btree (is_banned)"
+    },
+    {
+        "index": "idx_profiles_is_active",
+        "table": "profiles",
+        "definition": "CREATE INDEX idx_profiles_is_active ON public.profiles USING btree (is_active)"
+    },
+    {
+        "index": "reviews_pkey",
+        "table": "reviews",
+        "definition": "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)"
+    },
+    {
+        "index": "reviews_artwork_id_user_id_key",
+        "table": "reviews",
+        "definition": "CREATE UNIQUE INDEX reviews_artwork_id_user_id_key ON public.reviews USING btree (artwork_id, user_id)"
+    },
+    {
+        "index": "user_activity_pkey",
+        "table": "user_activity",
+        "definition": "CREATE UNIQUE INDEX user_activity_pkey ON public.user_activity USING btree (id)"
+    },
+    {
+        "index": "content_approvals_pkey",
+        "table": "content_approvals",
+        "definition": "CREATE UNIQUE INDEX content_approvals_pkey ON public.content_approvals USING btree (id)"
+    },
+    {
+        "index": "site_content_pkey",
+        "table": "site_content",
+        "definition": "CREATE UNIQUE INDEX site_content_pkey ON public.site_content USING btree (id)"
+    },
+    {
+        "index": "site_content_key_key",
+        "table": "site_content",
+        "definition": "CREATE UNIQUE INDEX site_content_key_key ON public.site_content USING btree (key)"
+    },
+    {
+        "index": "messages_pkey",
+        "table": "messages",
+        "definition": "CREATE UNIQUE INDEX messages_pkey ON public.messages USING btree (id)"
+    },
+    {
+        "index": "artist_ban_logs_pkey",
+        "table": "artist_ban_logs",
+        "definition": "CREATE UNIQUE INDEX artist_ban_logs_pkey ON public.artist_ban_logs USING btree (id)"
+    },
+    {
+        "index": "site_settings_pkey",
+        "table": "site_settings",
+        "definition": "CREATE UNIQUE INDEX site_settings_pkey ON public.site_settings USING btree (id)"
+    }
+]

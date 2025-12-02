@@ -33,7 +33,7 @@ export default function SignUpForm() {
         throw new Error('Invalid admin key')
       }
 
-      // Create user account
+      // Create user account (metadata-only). Profile will be created by DB trigger.
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: formData.email,
         password: formData.password,
@@ -53,56 +53,13 @@ export default function SignUpForm() {
         throw new Error('Failed to create user account')
       }
 
-      // Create user profile
-      const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: authData.user.id,
-          full_name: formData.full_name,
-          role: formData.role,
-          email: formData.email
-        })
-        .select()
-        .single()
-
-      if (profileError) {
-        console.error('Profile creation error:', profileError)
-        throw new Error('Failed to create user profile: ' + profileError.message)
-      }
-
-      // If user is an artist, create artist profile
-      if (formData.role === 'artist') {
-        const { error: artistError } = await supabase
-          .from('artists')
-          .insert({
-            id: authData.user.id,
-            display_name: formData.full_name,
-            bio: '',
-            email_notifications: true,
-            portfolio_images: []
-          })
-
-        if (artistError) {
-          console.error('Artist profile creation error:', artistError)
-          // Don't throw error here, just log it
-        }
-      }
-
       toast({
         title: 'Success',
-        description: 'Account created successfully! Please check your email to verify your account.'
+        description: 'Account created. Please verify your email before signing in.'
       })
 
-      // Redirect based on role
-      if (formData.role === 'admin') {
-        router.push('/admin/dashboard')
-      } else if (formData.role === 'brand_owner') {
-        router.push('/brands/new')
-      } else if (formData.role === 'artist') {
-        router.push('/artist/dashboard')
-      } else {
-        router.push('/marketplace')
-      }
+      // Redirect to sign-in after signup
+      router.push('/auth/sign-in')
     } catch (error: any) {
       console.error('Signup process error:', error)
       toast({

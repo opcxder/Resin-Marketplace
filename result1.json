@@ -1,0 +1,137 @@
+[
+  {
+    "table_name": "artworks",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO",
+    "column_default": "uuid_generate_v4()",
+    "constraint_type": "PRIMARY KEY",
+    "constraint_name": "artworks_pkey"
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "title",
+    "data_type": "text",
+    "is_nullable": "NO",
+    "column_default": null,
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "description",
+    "data_type": "text",
+    "is_nullable": "YES",
+    "column_default": null,
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "price",
+    "data_type": "numeric",
+    "is_nullable": "NO",
+    "column_default": null,
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "images",
+    "data_type": "ARRAY",
+    "is_nullable": "NO",
+    "column_default": null,
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "artist_id",
+    "data_type": "uuid",
+    "is_nullable": "YES",
+    "column_default": null,
+    "constraint_type": "FOREIGN KEY",
+    "constraint_name": "artworks_artist_id_fkey"
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "brand_id",
+    "data_type": "uuid",
+    "is_nullable": "YES",
+    "column_default": null,
+    "constraint_type": "FOREIGN KEY",
+    "constraint_name": "artworks_brand_id_fkey"
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "category_id",
+    "data_type": "uuid",
+    "is_nullable": "YES",
+    "column_default": null,
+    "constraint_type": "FOREIGN KEY",
+    "constraint_name": "artworks_category_id_fkey"
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "status",
+    "data_type": "text",
+    "is_nullable": "YES",
+    "column_default": "'pending'::text",
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "rejection_reason",
+    "data_type": "text",
+    "is_nullable": "YES",
+    "column_default": null,
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "views",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "0",
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "likes",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "0",
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "featured",
+    "data_type": "boolean",
+    "is_nullable": "YES",
+    "column_default": "false",
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()",
+    "constraint_type": null,
+    "constraint_name": null
+  },
+  {
+    "table_name": "artworks",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()",
+    "constraint_type": null,
+    "constraint_name": null
+  }
+]

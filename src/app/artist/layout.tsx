@@ -27,17 +27,28 @@ export default function ArtistLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, signOut } = useAuth();
+  const { user, isArtist, isLoading, signOut } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
+    if (isLoading) return;
+    // Redirect unauthenticated users to sign-in, and non-artist users to marketplace
     if (!user) {
       router.push('/auth/sign-in');
+      return;
     }
-  }, [user, router]);
+    if (!isArtist) {
+      router.push('/marketplace');
+      return;
+    }
+  }, [isLoading, user, isArtist, router]);
 
-  if (!user) {
+  if (isLoading) {
+    return null;
+  }
+
+  if (!user || !isArtist) {
     return null;
   }
 
@@ -106,4 +117,4 @@ export default function ArtistLayout({
       </div>
     </div>
   );
-} 
+}

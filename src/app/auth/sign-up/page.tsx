@@ -23,7 +23,7 @@ const formSchema = z.object({
     .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
     .regex(/[0-9]/, 'Password must contain at least one number'),
   confirmPassword: z.string(),
-  role: z.enum(['user', 'artist', 'admin'])
+  role: z.enum(['user', 'artist'])
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"]
@@ -50,10 +50,16 @@ export default function SignUpPage() {
     try {
       console.log('Starting signup process...')
       
-      // Sign up the user without metadata first
+      // Sign up the user and pass metadata so the DB trigger creates the profile
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: values.email,
-        password: values.password
+        password: values.password,
+        options: {
+          data: {
+            full_name: values.email.split('@')[0],
+            role: values.role
+          }
+        }
       })
 
       if (authError) {
@@ -67,56 +73,13 @@ export default function SignUpPage() {
         throw new Error('No user data returned')
       }
 
-      // Create user profile with role
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: authData.user.id,
-          role: values.role,
-          email: values.email,
-          full_name: values.email.split('@')[0]
-        })
-
-      if (profileError) {
-        console.error('Error creating user profile:', profileError)
-        throw profileError
-      }
-
-      // If artist, create artist profile
-      if (values.role === 'artist') {
-        const { error: artistError } = await supabase
-          .from('artists')
-          .insert({
-            id: authData.user.id,
-            display_name: values.email.split('@')[0], // Temporary name from email
-            bio: 'New artist',
-            whatsapp: '',
-            portfolio_images: []
-          })
-
-        if (artistError) {
-          console.error('Artist profile creation error:', artistError)
-          throw artistError
-        }
-      }
-
-      // Create user activity record
-      const { error: activityError } = await supabase
-        .from('user_activity')
-        .insert({
-          user_id: authData.user.id,
-          activity_type: 'signup',
-          metadata: { signup_date: new Date().toISOString() }
-        })
-
-      if (activityError) {
-        console.error('Activity record creation error:', activityError)
-        throw activityError
-      }
+      // Do not insert profile or artist from client here.
+      // The DB trigger `handle_new_user` will create the profile using the metadata above.
+      // Creating artist profile should happen after email verification and login.
 
       toast({
         title: 'Success',
-        description: 'Account created successfully! Please check your email to verify your account.'
+        description: 'Account created! Please verify your email before signing in.'
       })
 
       router.push('/auth/sign-in')
@@ -203,10 +166,7 @@ export default function SignUpPage() {
                 <RadioGroupItem value="artist" id="artist" />
                 <Label htmlFor="artist" className="text-sm text-[#333333]">Artist - I want to showcase and sell my artwork</Label>
               </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="admin" id="admin" />
-                <Label htmlFor="admin" className="text-sm text-[#333333]">Admin - I want to manage the platform</Label>
-              </div>
+              {/* Admin role is not available via public sign-up */}
             </RadioGroup>
           </div>
 

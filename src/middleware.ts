@@ -1,4 +1,4 @@
-import { createClientClient } from '@/lib/supabase/index'
+import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import type { Database } from '@/types/supabase'
@@ -37,7 +37,8 @@ const protectedRoutes = [
 
 export async function middleware(request: NextRequest) {
   const res = NextResponse.next()
-  const supabase = createClientClient()
+  // Use middleware-aware Supabase client that binds to request/response cookies
+  const supabase = createMiddlewareClient<Database>({ req: request, res })
   
   // Add security headers
   res.headers.set('X-Frame-Options', 'DENY')
@@ -139,4 +140,4 @@ export const config = {
      */
     '/((?!_next/static|_next/image|favicon.ico|public/).*)',
   ],
-} 
+}

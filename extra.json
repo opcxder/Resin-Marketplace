@@ -1,0 +1,200 @@
+[
+    {
+        "table": "content_approvals",
+        "column": "reviewed_by",
+        "constraint": "content_approvals_reviewed_by_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "profiles",
+        "column": "id",
+        "constraint": "profiles_id_fkey",
+        "foreign_table": null,
+        "foreign_column": null
+    },
+    {
+        "table": "artists",
+        "column": "id",
+        "constraint": "artists_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artworks",
+        "column": "category_id",
+        "constraint": "artworks_category_id_fkey",
+        "foreign_table": "artwork_categories",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_category_mappings",
+        "column": "artwork_id",
+        "constraint": "artwork_category_mappings_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_category_mappings",
+        "column": "category_id",
+        "constraint": "artwork_category_mappings_category_id_fkey",
+        "foreign_table": "artwork_categories",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_tag_mappings",
+        "column": "artwork_id",
+        "constraint": "artwork_tag_mappings_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_tag_mappings",
+        "column": "tag_id",
+        "constraint": "artwork_tag_mappings_tag_id_fkey",
+        "foreign_table": "artwork_tags",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_likes",
+        "column": "artwork_id",
+        "constraint": "artwork_likes_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_likes",
+        "column": "user_id",
+        "constraint": "artwork_likes_user_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_comments",
+        "column": "artwork_id",
+        "constraint": "artwork_comments_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_comments",
+        "column": "user_id",
+        "constraint": "artwork_comments_user_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artwork_comments",
+        "column": "parent_id",
+        "constraint": "artwork_comments_parent_id_fkey",
+        "foreign_table": "artwork_comments",
+        "foreign_column": "id"
+    },
+    {
+        "table": "wishlists",
+        "column": "user_id",
+        "constraint": "wishlists_user_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "wishlists",
+        "column": "artwork_id",
+        "constraint": "wishlists_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "reviews",
+        "column": "artwork_id",
+        "constraint": "reviews_artwork_id_fkey",
+        "foreign_table": "artworks",
+        "foreign_column": "id"
+    },
+    {
+        "table": "reviews",
+        "column": "user_id",
+        "constraint": "reviews_user_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "user_activity",
+        "column": "user_id",
+        "constraint": "user_activity_user_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "content_approvals",
+        "column": "submitted_by",
+        "constraint": "content_approvals_submitted_by_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artist_ban_logs",
+        "column": "artist_id",
+        "constraint": "artist_ban_logs_artist_id_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artist_ban_logs",
+        "column": "banned_by",
+        "constraint": "artist_ban_logs_banned_by_fkey",
+        "foreign_table": "profiles",
+        "foreign_column": "id"
+    },
+    {
+        "table": "artworks",
+        "column": "artist_id",
+        "constraint": "fk_artworks_artist_id",
+        "foreign_table": "artists",
+        "foreign_column": "id"
+    },
+    
+    {
+        "event": "INSERT",
+        "table": "artwork_likes",
+        "timing": "AFTER",
+        "trigger": "update_artwork_likes_count",
+        "procedure": "EXECUTE FUNCTION update_artwork_counts()"
+    },
+    {
+        "event": "DELETE",
+        "table": "artwork_likes",
+        "timing": "AFTER",
+        "trigger": "update_artwork_likes_count",
+        "procedure": "EXECUTE FUNCTION update_artwork_counts()"
+    },
+    {
+        "event": "UPDATE",
+        "table": "profiles",
+        "timing": "BEFORE",
+        "trigger": "update_profiles_updated_at",
+        "procedure": "EXECUTE FUNCTION update_updated_at_column()"
+    },
+    {
+        "event": "UPDATE",
+        "table": "artists",
+        "timing": "BEFORE",
+        "trigger": "update_artists_updated_at",
+        "procedure": "EXECUTE FUNCTION update_updated_at_column()"
+    },
+    {
+        "event": "UPDATE",
+        "table": "artworks",
+        "timing": "BEFORE",
+        "trigger": "update_artworks_updated_at",
+        "procedure": "EXECUTE FUNCTION update_updated_at_column()"
+    },
+    {
+        "event": "UPDATE",
+        "table": "site_settings",
+        "timing": "BEFORE",
+        "trigger": "update_site_settings_updated_at",
+        "procedure": "EXECUTE FUNCTION update_updated_at_column()"
+    }
+
+]

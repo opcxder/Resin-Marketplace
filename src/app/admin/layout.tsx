@@ -66,13 +66,18 @@ export default function AdminLayout({
   children: React.ReactNode
 }) {
   const router = useRouter()
-  const { user, isAdmin, signOut } = useAuth()
+  const { isAdmin, isLoading, signOut } = useAuth()
 
   useEffect(() => {
+    if (isLoading) return
     if (!isAdmin) {
       router.push('/')
     }
-  }, [isAdmin, router])
+  }, [isAdmin, isLoading, router])
+
+  if (isLoading) {
+    return null
+  }
 
   if (!isAdmin) {
     return null

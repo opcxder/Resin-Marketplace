@@ -1,0 +1,830 @@
+[
+    {
+        "full_database_schema_dump": "{\n    \"tables\": [\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"name\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"slug\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"description\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_categories_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_categories_pkey ON public.artwork_categories USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"artwork_categories_slug_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_categories_slug_key ON public.artwork_categories USING btree (slug)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Artwork categories are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can manage artwork categories\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"artwork_categories\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17445_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artwork_categories\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_categories_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"slug\",\n                    \"foreign_table\": \"artwork_categories\",\n                    \"foreign_column\": \"slug\",\n                    \"constraint_name\": \"artwork_categories_slug_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17445_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17445_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"name\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"slug\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"description\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_tags_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_tags_pkey ON public.artwork_tags USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"artwork_tags_slug_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_tags_slug_key ON public.artwork_tags USING btree (slug)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Artwork tags are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can manage artwork tags\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"artwork_tags\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17457_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"slug\",\n                    \"foreign_table\": \"artwork_tags\",\n                    \"foreign_column\": \"slug\",\n                    \"constraint_name\": \"artwork_tags_slug_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artwork_tags\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_tags_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17457_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17457_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"name\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"email\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"message\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"'unread'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"status\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"admin_notes\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"messages_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX messages_pkey ON public.messages USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can view messages\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"true\",\n                    \"policy_name\": \"Anyone can create messages\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can update messages\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"messages\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"inserted_at\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"inserted_at\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"inserted_at\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"inserted_at\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"status\",\n                    \"constraint_name\": \"messages_status_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"inserted_at\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17700_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17700_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17700_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17700_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"inserted_at\",\n                    \"foreign_table\": \"messages\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"messages_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"false\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"maintenance_mode\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'Martekplace'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"site_title\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'Your marketplace for art and creativity'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"site_description\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"contact_email\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'{}'::jsonb\",\n                    \"data_type\": \"jsonb\",\n                    \"column_name\": \"social_links\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"site_settings_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX site_settings_pkey ON public.site_settings USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Site settings are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can manage site settings\"\n                }\n            ],\n            \"triggers\": [\n                {\n                    \"event\": \"UPDATE\",\n                    \"timing\": \"BEFORE\",\n                    \"function\": \"EXECUTE FUNCTION update_updated_at_column()\",\n                    \"trigger_name\": \"update_site_settings_updated_at\"\n                }\n            ],\n            \"table_name\": \"site_settings\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"site_settings\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"site_settings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17649_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"display_name\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"bio\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"whatsapp\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"instagram\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"facebook\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"website\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"true\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"email_notifications\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'{}'::text[]\",\n                    \"data_type\": \"ARRAY\",\n                    \"column_name\": \"portfolio_images\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"0.00\",\n                    \"data_type\": \"numeric\",\n                    \"column_name\": \"rating\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"false\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"whatsapp_notifications\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"true\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"profile_visibility\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artists_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artists_pkey ON public.artists USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"artists_select_public\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"((id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"policy_name\": \"artists_insert_seller_self\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"((id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": \"((id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"policy_name\": \"artists_update_seller_self\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"((id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"command\": \"DELETE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"artists_delete_seller_self\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"policy_name\": \"artists_admin_all\"\n                }\n            ],\n            \"triggers\": [\n                {\n                    \"event\": \"UPDATE\",\n                    \"timing\": \"BEFORE\",\n                    \"function\": \"EXECUTE FUNCTION update_updated_at_column()\",\n                    \"trigger_name\": \"update_artists_updated_at\"\n                }\n            ],\n            \"table_name\": \"artists\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artists\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artists_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17469_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artists_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17469_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"user_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"wishlists_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX wishlists_pkey ON public.wishlists USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"wishlists_user_id_artwork_id_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX wishlists_user_id_artwork_id_key ON public.wishlists USING btree (user_id, artwork_id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can view their own wishlist\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can manage their own wishlist\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"wishlists\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"wishlists\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"wishlists_user_id_artwork_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"wishlists\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"wishlists_user_id_artwork_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"wishlists_user_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"wishlists\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"wishlists_user_id_artwork_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"wishlists_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"wishlists\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"wishlists_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17592_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"wishlists\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"wishlists_user_id_artwork_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"key\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"title\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"content\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"content_type\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"true\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"is_active\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"site_content_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX site_content_pkey ON public.site_content USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"site_content_key_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX site_content_key_key ON public.site_content USING btree (key)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(is_active = true)\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Active site content is viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can manage site content\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"site_content\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17686_5_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"key\",\n                    \"foreign_table\": \"site_content\",\n                    \"foreign_column\": \"key\",\n                    \"constraint_name\": \"site_content_key_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"site_content\",\n                    \"foreign_column\": \"content_type\",\n                    \"constraint_name\": \"site_content_content_type_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17686_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17686_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17686_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17686_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"site_content\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"site_content_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"full_name\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"avatar_url\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'user'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"role\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"email\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"false\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"is_banned\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"true\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"is_active\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"name\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"profiles_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"profiles_email_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX profiles_email_key ON public.profiles USING btree (email)\"\n                },\n                {\n                    \"index_name\": \"idx_profiles_is_banned\",\n                    \"index_definition\": \"CREATE INDEX idx_profiles_is_banned ON public.profiles USING btree (is_banned)\"\n                },\n                {\n                    \"index_name\": \"idx_profiles_is_active\",\n                    \"index_definition\": \"CREATE INDEX idx_profiles_is_active ON public.profiles USING btree (is_active)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"profiles_select_public\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(id = auth.uid())\",\n                    \"policy_name\": \"profiles_insert_self\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(id = auth.uid())\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": \"((id = auth.uid()) AND (role = ( SELECT profiles_1.role\\n   FROM profiles profiles_1\\n  WHERE (profiles_1.id = auth.uid()))))\",\n                    \"policy_name\": \"profiles_update_self\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"policy_name\": \"profiles_admin_all\"\n                }\n            ],\n            \"triggers\": [\n                {\n                    \"event\": \"UPDATE\",\n                    \"timing\": \"BEFORE\",\n                    \"function\": \"EXECUTE FUNCTION update_updated_at_column()\",\n                    \"trigger_name\": \"update_profiles_updated_at\"\n                }\n            ],\n            \"table_name\": \"profiles\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"role\",\n                    \"constraint_name\": \"profiles_role_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"profiles_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"profiles_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"email\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"email\",\n                    \"constraint_name\": \"profiles_email_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17339_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"content_type\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"content_id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"'pending'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"status\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"submitted_by\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"reviewed_by\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"review_notes\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"content_approvals_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX content_approvals_pkey ON public.content_approvals USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(submitted_by = auth.uid())\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can view their own content approvals\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Admins can view all content approvals\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(submitted_by = auth.uid())\",\n                    \"policy_name\": \"Users can create content approvals\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Admins can update content approvals\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"content_approvals\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17663_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"content_approvals\",\n                    \"foreign_column\": \"content_type\",\n                    \"constraint_name\": \"content_approvals_content_type_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"content_approvals\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"content_approvals_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"reviewed_by\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"content_approvals_reviewed_by_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"content_approvals\",\n                    \"foreign_column\": \"status\",\n                    \"constraint_name\": \"content_approvals_status_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"submitted_by\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"content_approvals_submitted_by_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17663_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17663_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"user_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"content\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"parent_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'active'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"status\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_comments_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_comments_pkey ON public.artwork_comments USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(status = 'active'::text)\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Active comments are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(auth.uid() IS NOT NULL)\",\n                    \"policy_name\": \"Users can create comments\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can update their own comments\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"artwork_comments\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_comments_user_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17565_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_comments_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17565_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"parent_id\",\n                    \"foreign_table\": \"artwork_comments\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_comments_parent_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artwork_comments\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_comments_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"artwork_comments\",\n                    \"foreign_column\": \"status\",\n                    \"constraint_name\": \"artwork_comments_status_check\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"title\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"description\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"numeric\",\n                    \"column_name\": \"price\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"ARRAY\",\n                    \"column_name\": \"images\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artist_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"category_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'pending'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"status\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"rejection_reason\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"0\",\n                    \"data_type\": \"integer\",\n                    \"column_name\": \"views\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"0\",\n                    \"data_type\": \"integer\",\n                    \"column_name\": \"likes\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"false\",\n                    \"data_type\": \"boolean\",\n                    \"column_name\": \"featured\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artworks_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artworks_pkey ON public.artworks USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"((status = 'approved'::text) OR (artist_id = auth.uid()) OR (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text)))))\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"artworks_select_public_or_owner\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"policy_name\": \"artworks_insert_seller_owner\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(artist_id = auth.uid())\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": \"((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"policy_name\": \"artworks_update_seller_owner\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))\",\n                    \"command\": \"DELETE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"artworks_delete_seller_owner\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"command\": \"ALL\",\n                    \"with_check\": \"(EXISTS ( SELECT 1\\n   FROM profiles p\\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))\",\n                    \"policy_name\": \"artworks_admin_all\"\n                }\n            ],\n            \"triggers\": [\n                {\n                    \"event\": \"UPDATE\",\n                    \"timing\": \"BEFORE\",\n                    \"function\": \"EXECUTE FUNCTION update_updated_at_column()\",\n                    \"trigger_name\": \"update_artworks_updated_at\"\n                }\n            ],\n            \"table_name\": \"artworks\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"artist_id\",\n                    \"foreign_table\": \"artists\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"fk_artworks_artist_id\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"status\",\n                    \"constraint_name\": \"artworks_status_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artworks_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"category_id\",\n                    \"foreign_table\": \"artwork_categories\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artworks_category_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17486_5_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17486_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17486_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17486_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"user_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"integer\",\n                    \"column_name\": \"rating\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"comment\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"reviews_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"reviews_artwork_id_user_id_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX reviews_artwork_id_user_id_key ON public.reviews USING btree (artwork_id, user_id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Reviews are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(auth.uid() IS NOT NULL)\",\n                    \"policy_name\": \"Users can create reviews\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"UPDATE\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can update their own reviews\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"reviews\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"reviews_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"reviews_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"reviews_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"reviews_user_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"rating\",\n                    \"constraint_name\": \"reviews_rating_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"reviews_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"reviews_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"reviews\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"reviews_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17611_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17611_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artist_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"banned_by\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"reason\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"'{}'::text[]\",\n                    \"data_type\": \"ARRAY\",\n                    \"column_name\": \"artworks_removed\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"'active'::text\",\n                    \"data_type\": \"text\",\n                    \"column_name\": \"status\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"updated_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artist_ban_logs_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artist_ban_logs_pkey ON public.artist_ban_logs USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Only admins can view ban logs\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(EXISTS ( SELECT 1\\n   FROM profiles\\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))\",\n                    \"policy_name\": \"Only admins can create ban logs\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"artist_ban_logs\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artist_ban_logs\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artist_ban_logs_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": \"artist_ban_logs\",\n                    \"foreign_column\": \"status\",\n                    \"constraint_name\": \"artist_ban_logs_status_check\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17712_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17712_4_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"artist_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artist_ban_logs_artist_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"banned_by\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artist_ban_logs_banned_by_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"user_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"text\",\n                    \"column_name\": \"activity_type\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": \"'{}'::jsonb\",\n                    \"data_type\": \"jsonb\",\n                    \"column_name\": \"metadata\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"user_activity_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX user_activity_pkey ON public.user_activity USING btree (id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": null,\n                    \"command\": \"INSERT\",\n                    \"with_check\": \"(user_id = auth.uid())\",\n                    \"policy_name\": \"Users can create their own activity\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Users can view their own activity\"\n                }\n            ],\n            \"triggers\": null,\n            \"table_name\": \"user_activity\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17634_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"user_activity_user_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"user_activity\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"user_activity_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17634_3_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": \"uuid_generate_v4()\",\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"user_id\",\n                    \"is_nullable\": \"YES\"\n                },\n                {\n                    \"default\": \"now()\",\n                    \"data_type\": \"timestamp with time zone\",\n                    \"column_name\": \"created_at\",\n                    \"is_nullable\": \"YES\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_likes_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_likes_pkey ON public.artwork_likes USING btree (id)\"\n                },\n                {\n                    \"index_name\": \"artwork_likes_artwork_id_user_id_key\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_likes_artwork_id_user_id_key ON public.artwork_likes USING btree (artwork_id, user_id)\"\n                }\n            ],\n            \"policies\": [\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"true\",\n                    \"command\": \"SELECT\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Likes are viewable by everyone\"\n                },\n                {\n                    \"roles\": [\n                        \"public\"\n                    ],\n                    \"using\": \"(user_id = auth.uid())\",\n                    \"command\": \"ALL\",\n                    \"with_check\": null,\n                    \"policy_name\": \"Authenticated users can manage their likes\"\n                }\n            ],\n            \"triggers\": [\n                {\n                    \"event\": \"INSERT\",\n                    \"timing\": \"AFTER\",\n                    \"function\": \"EXECUTE FUNCTION update_artwork_counts()\",\n                    \"trigger_name\": \"update_artwork_likes_count\"\n                },\n                {\n                    \"event\": \"DELETE\",\n                    \"timing\": \"AFTER\",\n                    \"function\": \"EXECUTE FUNCTION update_artwork_counts()\",\n                    \"trigger_name\": \"update_artwork_likes_count\"\n                }\n            ],\n            \"table_name\": \"artwork_likes\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"artwork_likes\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_likes_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_likes\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"artwork_likes_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"artwork_likes\",\n                    \"foreign_column\": \"user_id\",\n                    \"constraint_name\": \"artwork_likes_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                },\n                {\n                    \"column_name\": \"id\",\n                    \"foreign_table\": \"artwork_likes\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_likes_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"user_id\",\n                    \"foreign_table\": \"profiles\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_likes_user_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17546_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_likes_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_likes\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_likes_artwork_id_user_id_key\",\n                    \"constraint_type\": \"UNIQUE\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"tag_id\",\n                    \"is_nullable\": \"NO\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_tag_mappings_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_tag_mappings_pkey ON public.artwork_tag_mappings USING btree (artwork_id, tag_id)\"\n                }\n            ],\n            \"policies\": null,\n            \"triggers\": null,\n            \"table_name\": \"artwork_tag_mappings\",\n            \"constraints\": [\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17531_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_tag_mappings_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_tag_mappings\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_tag_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_tag_mappings\",\n                    \"foreign_column\": \"tag_id\",\n                    \"constraint_name\": \"artwork_tag_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"tag_id\",\n                    \"foreign_table\": \"artwork_tag_mappings\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_tag_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"tag_id\",\n                    \"foreign_table\": \"artwork_tag_mappings\",\n                    \"foreign_column\": \"tag_id\",\n                    \"constraint_name\": \"artwork_tag_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"tag_id\",\n                    \"foreign_table\": \"artwork_tags\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_tag_mappings_tag_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17531_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                }\n            ]\n        },\n        {\n            \"columns\": [\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"artwork_id\",\n                    \"is_nullable\": \"NO\"\n                },\n                {\n                    \"default\": null,\n                    \"data_type\": \"uuid\",\n                    \"column_name\": \"category_id\",\n                    \"is_nullable\": \"NO\"\n                }\n            ],\n            \"indexes\": [\n                {\n                    \"index_name\": \"artwork_category_mappings_pkey\",\n                    \"index_definition\": \"CREATE UNIQUE INDEX artwork_category_mappings_pkey ON public.artwork_category_mappings USING btree (artwork_id, category_id)\"\n                }\n            ],\n            \"policies\": null,\n            \"triggers\": null,\n            \"table_name\": \"artwork_category_mappings\",\n            \"constraints\": [\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_category_mappings\",\n                    \"foreign_column\": \"category_id\",\n                    \"constraint_name\": \"artwork_category_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artwork_category_mappings\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_category_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"category_id\",\n                    \"foreign_table\": \"artwork_categories\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_category_mappings_category_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": \"artwork_id\",\n                    \"foreign_table\": \"artworks\",\n                    \"foreign_column\": \"id\",\n                    \"constraint_name\": \"artwork_category_mappings_artwork_id_fkey\",\n                    \"constraint_type\": \"FOREIGN KEY\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17516_2_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": null,\n                    \"foreign_table\": null,\n                    \"foreign_column\": null,\n                    \"constraint_name\": \"2200_17516_1_not_null\",\n                    \"constraint_type\": \"CHECK\"\n                },\n                {\n                    \"column_name\": \"category_id\",\n                    \"foreign_table\": \"artwork_category_mappings\",\n                    \"foreign_column\": \"category_id\",\n                    \"constraint_name\": \"artwork_category_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                },\n                {\n                    \"column_name\": \"category_id\",\n                    \"foreign_table\": \"artwork_category_mappings\",\n                    \"foreign_column\": \"artwork_id\",\n                    \"constraint_name\": \"artwork_category_mappings_pkey\",\n                    \"constraint_type\": \"PRIMARY KEY\"\n                }\n            ]\n        }\n    ],\n    \"functions\": [\n        {\n            \"definition\": \"CREATE OR REPLACE FUNCTION public.update_artwork_counts()\\n RETURNS trigger\\n LANGUAGE plpgsql\\n SECURITY DEFINER\\nAS $function$\\r\\nBEGIN\\r\\n    IF TG_OP = 'INSERT' THEN\\r\\n        UPDATE artworks\\r\\n        SET likes = likes + 1\\r\\n        WHERE id = NEW.artwork_id;\\r\\n    ELSIF TG_OP = 'DELETE' THEN\\r\\n        UPDATE artworks\\r\\n        SET likes = likes - 1\\r\\n        WHERE id = OLD.artwork_id;\\r\\n    END IF;\\r\\n    RETURN NEW;\\r\\nEND;\\r\\n$function$\\n\",\n            \"function_name\": \"update_artwork_counts\"\n        },\n        {\n            \"definition\": \"CREATE OR REPLACE FUNCTION public.log_brand_activity()\\n RETURNS trigger\\n LANGUAGE plpgsql\\n SECURITY DEFINER\\nAS $function$\\r\\nBEGIN\\r\\n    INSERT INTO brand_activity_logs (\\r\\n        brand_id,\\r\\n        user_id,\\r\\n        action,\\r\\n        details\\r\\n    ) VALUES (\\r\\n        NEW.id,\\r\\n        auth.uid(),\\r\\n        TG_OP,\\r\\n        CASE\\r\\n            WHEN TG_OP = 'INSERT' THEN row_to_json(NEW)\\r\\n            WHEN TG_OP = 'UPDATE' THEN jsonb_build_object(\\r\\n                'old', row_to_json(OLD),\\r\\n                'new', row_to_json(NEW)\\r\\n            )\\r\\n            WHEN TG_OP = 'DELETE' THEN row_to_json(OLD)\\r\\n        END\\r\\n    );\\r\\n    RETURN NEW;\\r\\nEND;\\r\\n$function$\\n\",\n            \"function_name\": \"log_brand_activity\"\n        },\n        {\n            \"definition\": \"CREATE OR REPLACE FUNCTION public.update_updated_at_column()\\n RETURNS trigger\\n LANGUAGE plpgsql\\nAS $function$\\r\\nBEGIN\\r\\n    NEW.updated_at = NOW();\\r\\n    RETURN NEW;\\r\\nEND;\\r\\n$function$\\n\",\n            \"function_name\": \"update_updated_at_column\"\n        },\n        {\n            \"definition\": \"CREATE OR REPLACE FUNCTION public.handle_new_user()\\n RETURNS trigger\\n LANGUAGE plpgsql\\n SECURITY DEFINER\\nAS $function$\\r\\nDECLARE\\r\\n  v_role TEXT;\\r\\n  v_full_name TEXT;\\r\\nBEGIN\\r\\n  v_role := COALESCE(NEW.raw_user_meta_data->>'role', 'user');\\r\\n  v_full_name := COALESCE(NEW.raw_user_meta_data->>'full_name', '');\\r\\n\\r\\n  INSERT INTO public.profiles (id, full_name, email, role)\\r\\n  VALUES (NEW.id, v_full_name, NEW.email, v_role);\\r\\n\\r\\n  IF v_role = 'seller' THEN\\r\\n    INSERT INTO public.artists (id, display_name)\\r\\n    VALUES (NEW.id, COALESCE(v_full_name, NEW.email));\\r\\n  END IF;\\r\\n\\r\\n  RETURN NEW;\\r\\nEND;\\r\\n$function$\\n\",\n            \"function_name\": \"handle_new_user\"\n        }\n    ]\n}"
+    },
+
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "name",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "slug",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "description",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artwork_tags"
+    },
+    {
+        "columns": [
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "display_name",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "bio",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "whatsapp",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "instagram",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "facebook",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "website",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "true",
+                "data_type": "boolean",
+                "column_name": "email_notifications",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'{}'::text[]",
+                "data_type": "ARRAY",
+                "column_name": "portfolio_images",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "0.00",
+                "data_type": "numeric",
+                "column_name": "rating",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "false",
+                "data_type": "boolean",
+                "column_name": "whatsapp_notifications",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "true",
+                "data_type": "boolean",
+                "column_name": "profile_visibility",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artists"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "title",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "description",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "numeric",
+                "column_name": "price",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "ARRAY",
+                "column_name": "images",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artist_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "category_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'pending'::text",
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "rejection_reason",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "0",
+                "data_type": "integer",
+                "column_name": "views",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "0",
+                "data_type": "integer",
+                "column_name": "likes",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "false",
+                "data_type": "boolean",
+                "column_name": "featured",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artworks"
+    },
+    {
+        "columns": [
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "category_id",
+                "is_nullable": "NO"
+            }
+        ],
+        "table_name": "artwork_category_mappings"
+    },
+    {
+        "columns": [
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "tag_id",
+                "is_nullable": "NO"
+            }
+        ],
+        "table_name": "artwork_tag_mappings"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artwork_likes"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "content",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "parent_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'active'::text",
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artwork_comments"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "wishlists"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "name",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "slug",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "description",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artwork_categories"
+    },
+    {
+        "columns": [
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "full_name",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "avatar_url",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'user'::text",
+                "data_type": "text",
+                "column_name": "role",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "email",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "false",
+                "data_type": "boolean",
+                "column_name": "is_banned",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "true",
+                "data_type": "boolean",
+                "column_name": "is_active",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "name",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "profiles"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artwork_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "integer",
+                "column_name": "rating",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "comment",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "reviews"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "activity_type",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "'{}'::jsonb",
+                "data_type": "jsonb",
+                "column_name": "metadata",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "user_activity"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "content_type",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "content_id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "'pending'::text",
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "submitted_by",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "reviewed_by",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "review_notes",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "content_approvals"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "key",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "title",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "content",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "content_type",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "true",
+                "data_type": "boolean",
+                "column_name": "is_active",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "site_content"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "name",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "email",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "message",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "'unread'::text",
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "admin_notes",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "messages"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "artist_id",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "uuid",
+                "column_name": "banned_by",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "reason",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "'{}'::text[]",
+                "data_type": "ARRAY",
+                "column_name": "artworks_removed",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'active'::text",
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "artist_ban_logs"
+    },
+    {
+        "columns": [
+            {
+                "default": "uuid_generate_v4()",
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO"
+            },
+            {
+                "default": "false",
+                "data_type": "boolean",
+                "column_name": "maintenance_mode",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'Martekplace'::text",
+                "data_type": "text",
+                "column_name": "site_title",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'Your marketplace for art and creativity'::text",
+                "data_type": "text",
+                "column_name": "site_description",
+                "is_nullable": "YES"
+            },
+            {
+                "default": null,
+                "data_type": "text",
+                "column_name": "contact_email",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "'{}'::jsonb",
+                "data_type": "jsonb",
+                "column_name": "social_links",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES"
+            },
+            {
+                "default": "now()",
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES"
+            }
+        ],
+        "table_name": "site_settings"
+    }
+
+]

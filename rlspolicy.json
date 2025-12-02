@@ -1,0 +1,432 @@
+[
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "site_settings",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Site settings are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_categories",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Artwork categories are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_categories",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Only admins can manage artwork categories"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_tags",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Artwork tags are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "user_activity",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(user_id = auth.uid())",
+        "policy_name": "Users can create their own activity"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_tags",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Only admins can manage artwork tags"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_likes",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Likes are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_likes",
+        "using": "(user_id = auth.uid())",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Authenticated users can manage their likes"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_comments",
+        "using": "(status = 'active'::text)",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Active comments are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_comments",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(auth.uid() IS NOT NULL)",
+        "policy_name": "Users can create comments"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artwork_comments",
+        "using": "(user_id = auth.uid())",
+        "command": "UPDATE",
+        "with_check": null,
+        "policy_name": "Users can update their own comments"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "wishlists",
+        "using": "(user_id = auth.uid())",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Users can view their own wishlist"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "wishlists",
+        "using": "(user_id = auth.uid())",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Users can manage their own wishlist"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "reviews",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Reviews are viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "reviews",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(auth.uid() IS NOT NULL)",
+        "policy_name": "Users can create reviews"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "reviews",
+        "using": "(user_id = auth.uid())",
+        "command": "UPDATE",
+        "with_check": null,
+        "policy_name": "Users can update their own reviews"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "user_activity",
+        "using": "(user_id = auth.uid())",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Users can view their own activity"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "site_settings",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Only admins can manage site settings"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "content_approvals",
+        "using": "(submitted_by = auth.uid())",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Users can view their own content approvals"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "content_approvals",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Admins can view all content approvals"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "content_approvals",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(submitted_by = auth.uid())",
+        "policy_name": "Users can create content approvals"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "content_approvals",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "UPDATE",
+        "with_check": null,
+        "policy_name": "Admins can update content approvals"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "site_content",
+        "using": "(is_active = true)",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Active site content is viewable by everyone"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "site_content",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": null,
+        "policy_name": "Only admins can manage site content"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "messages",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Only admins can view messages"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "messages",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "true",
+        "policy_name": "Anyone can create messages"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "messages",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "UPDATE",
+        "with_check": null,
+        "policy_name": "Only admins can update messages"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artist_ban_logs",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "Only admins can view ban logs"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artist_ban_logs",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'admin'::text))))",
+        "policy_name": "Only admins can create ban logs"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "profiles",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "profiles_select_public"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "profiles",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "(id = auth.uid())",
+        "policy_name": "profiles_insert_self"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "profiles",
+        "using": "(id = auth.uid())",
+        "command": "UPDATE",
+        "with_check": "((id = auth.uid()) AND (role = ( SELECT profiles_1.role\n   FROM profiles profiles_1\n  WHERE (profiles_1.id = auth.uid()))))",
+        "policy_name": "profiles_update_self"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "profiles",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "policy_name": "profiles_admin_all"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artists",
+        "using": "true",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "artists_select_public"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artists",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "((id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "policy_name": "artists_insert_seller_self"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artists",
+        "using": "((id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "command": "UPDATE",
+        "with_check": "((id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "policy_name": "artists_update_seller_self"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artists",
+        "using": "((id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "command": "DELETE",
+        "with_check": null,
+        "policy_name": "artists_delete_seller_self"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artists",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "policy_name": "artists_admin_all"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artworks",
+        "using": "((status = 'approved'::text) OR (artist_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text)))))",
+        "command": "SELECT",
+        "with_check": null,
+        "policy_name": "artworks_select_public_or_owner"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artworks",
+        "using": null,
+        "command": "INSERT",
+        "with_check": "((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "policy_name": "artworks_insert_seller_owner"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artworks",
+        "using": "(artist_id = auth.uid())",
+        "command": "UPDATE",
+        "with_check": "((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "policy_name": "artworks_update_seller_owner"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artworks",
+        "using": "((artist_id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'seller'::text)))))",
+        "command": "DELETE",
+        "with_check": null,
+        "policy_name": "artworks_delete_seller_owner"
+    },
+    {
+        "roles": [
+            "public"
+        ],
+        "table": "artworks",
+        "using": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "command": "ALL",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'admin'::text))))",
+        "policy_name": "artworks_admin_all"
+    }
+]

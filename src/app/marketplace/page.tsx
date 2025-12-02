@@ -89,8 +89,7 @@ function MarketplaceContent() {
         .from('artworks')
         .select(`
           *,
-          artist_profile:profiles!artist_id(full_name, email),
-          artist_details:artists!artist_id(display_name, whatsapp)
+          artist_profile:profiles!artist_id(full_name, email)
         `, { count: 'exact' })
         .eq('status', 'approved')
 
@@ -159,8 +158,8 @@ function MarketplaceContent() {
           ...artwork,
           artist: artwork.artist_profile ? {
             id: artwork.artist_id,
-            display_name: artwork.artist_details?.display_name || artwork.artist_profile.full_name,
-            whatsapp: artwork.artist_details?.whatsapp
+            display_name: artwork.artist_profile.full_name,
+            whatsapp: null
           } : null
         })))
         setTotalPages(Math.ceil((count || 0) / itemsPerPage))
